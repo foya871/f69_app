@@ -1,0 +1,101 @@
+/*
+ * @Author: ziqi jhzq12345678
+ * @Date: 2025-01-06 14:03:39
+ * @LastEditors: ziqi jhzq12345678
+ * @LastEditTime: 2025-01-06 14:04:19
+ * @FilePath: /f69_app/lib/src/components/ad_banner/waterfull_ad.dart
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../assets/styles.dart';
+import '../../utils/ad_jump.dart';
+import '../../utils/ad_utils.dart';
+import '../../utils/color.dart';
+import '../../utils/extension.dart';
+import '../../utils/initAdvertisementInfo.dart';
+import '../ImageView.dart';
+
+class WaterfullAd extends StatelessWidget {
+  final String adress;
+  final double? height;
+  final double? width;
+  final bool? mark;
+  final bool? hasTitle;
+  WaterfullAd(
+      {super.key,
+      required this.adress,
+      double? width,
+      double? height,
+      this.hasTitle = false,
+      this.mark = true})
+      : height = height ?? 108.w,
+        width = width ?? 348.w;
+
+  WaterfullAd.fromPlaceholder(
+    InsertAdPlaceHolderModel placeholder, {
+    super.key,
+    this.width = double.infinity,
+    required this.height,
+    this.mark = true,
+    this.hasTitle = false,
+  }) : adress = placeholder.place;
+
+  @override
+  Widget build(BuildContext context) {
+    final ad = initWeightAdvertisementInfo(adress);
+    if (ad == null) return const SizedBox.shrink();
+    return SizedBox(
+        width: width,
+        child: Column(
+          children: [
+            Stack(
+              children: [
+                Container(
+                  width: width,
+                  clipBehavior: Clip.hardEdge,
+                  decoration:
+                      BoxDecoration(borderRadius: Styles.borderRadius.m),
+                  child: ImageView(
+                    src: ad.adImage ?? '',
+                    fit: BoxFit.fill,
+                  ),
+                ),
+                mark == true
+                    ? Positioned(
+                        right: 8.w,
+                        bottom: 3.w,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 2.w, vertical: 1.w),
+                          decoration: BoxDecoration(
+                              color: const Color.fromRGBO(0, 0, 0, 0.7),
+                              borderRadius: BorderRadius.circular(2.w)),
+                          child: Text(
+                            '广告',
+                            style:
+                                TextStyle(color: Colors.white, fontSize: 12.w),
+                          ),
+                        ))
+                    : const SizedBox.shrink()
+              ],
+            ),
+            Padding(padding: EdgeInsets.only(top: hasTitle == true ? 8.w : 0)),
+            hasTitle == true
+                ? SizedBox(
+                    width: width!.w,
+                    child: Text(
+                      maxLines: 2,
+                      '${ad.adName}',
+                      style: TextStyle(
+                          color: COLOR.hexColor('#fff'), fontSize: 13.w),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ],
+        )).onOpaqueTap(() {
+      kAdjump(ad, ad.adId);
+    });
+  }
+}

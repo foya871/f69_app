@@ -1,0 +1,21 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        options:
+          generate_for:
+            - lib/models/*.dart
+            - lib/model/*.dart
+          exclude:
+            - lib/models/*.freezed.dart
+            - lib/model/*.freezed.dart
+            - lib/models/*.g.dart
+            - lib/model/*.g.dart
+
+      riverpod_generator:
+        options:
+          generate_for:
+            - lib/providers/*.dart
+          exclude:
+            - lib/providers/*.freezed.dart
+            - lib/providers/*.g.dart

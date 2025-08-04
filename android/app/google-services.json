@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "950653222447",
+    "project_id": "f69app",
+    "storage_bucket": "f69app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:950653222447:android:daf3c837dd8665c3bad0da",
+        "android_client_info": {
+          "package_name": "com.example.f69_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8c-Dey5K6u7SFajYXQiviTYKuz74UEJk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
